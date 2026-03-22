@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Lemon — Table Reservation UX Project</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lemon: #F4CE14;
+    --dark: #1A1A1A;
+    --olive: #495E57;
+    --cream: #FDFCF7;
+    --salmon: #EE9972;
+    --light-olive: #EDEFEE;
+    --text: #333;
+    --accent: #EE9972;
+  }
+ 
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+ 
+  /* NAV */
+  nav {
+    background: var(--dark);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--lemon);
+    letter-spacing: 1px;
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+  }
+  .nav-tab {
+    background: none;
+    border: none;
+    color: #aaa;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    padding: 8px 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .nav-tab.active, .nav-tab:hover {
+    background: var(--lemon);
+    color: var(--dark);
+    font-weight: 500;
+  }
+ 
+  /* SECTIONS */
+  .section { display: none; animation: fadeIn 0.4s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+ 
+  /* HERO */
+  .hero {
+    background: var(--olive);
+    padding: 60px 60px 50px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    min-height: 380px;
+  }
+  .hero-tag {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    color: var(--lemon);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .hero-sub {
+    font-size: 1.2rem;
+    color: #ccc;
+    margin-bottom: 6px;
+  }
+  .hero-desc {
+    color: #aaa;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    max-width: 380px;
+    margin-bottom: 24px;
+  }
+  .hero-img {
+    width: 100%;
+    height: 280px;
+    background: linear-gradient(135deg, #8B5E3C, #c47c3b);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+  }
+  .btn-primary {
+    background: var(--lemon);
+    color: var(--dark);
+    border: none;
+    padding: 14px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(244,206,20,0.3); }
+ 
+  /* PAGE LAYOUT */
+  .page-content { max-width: 1100px; margin: 0 auto; padding: 50px 30px; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--olive);
+    margin-bottom: 8px;
+  }
+  .section-badge {
+    display: inline-block;
+    background: var(--lemon);
+    color: var(--dark);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .divider { width: 50px; height: 3px; background: var(--salmon); margin: 12px 0 32px; border-radius: 2px; }
+ 
+  /* DEFINE SECTION */
+  .problem-card {
+    background: white;
+    border-left: 4px solid var(--lemon);
+    border-radius: 8px;
+    padding: 28px 32px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    margin-bottom: 32px;
+  }
+  .problem-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--olive);
+    margin-bottom: 12px;
+  }
+  .problem-card p { line-height: 1.8; color: #555; font-size: 0.95rem; }
+ 
+  /* PERSONA */
+  .persona-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+  }
+  .persona-left {
+    background: var(--olive);
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .persona-avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--salmon), var(--lemon));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8rem;
+    margin-bottom: 16px;
+    border: 4px solid rgba(255,255,255,0.2);
+  }
+  .persona-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: white;
+    margin-bottom: 4px;
+  }
+  .persona-meta { color: #ccc; font-size: 0.85rem; line-height: 1.8; }
+  .persona-quote {
+    font-style: italic;
+    color: var(--lemon);
+    font-size: 0.9rem;
+    margin-top: 16px;
+    line-height: 1.6;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 16px;
+  }
+  .persona-right { padding: 36px; }
+  .persona-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .persona-block h4 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--salmon);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .persona-block p { color: #555; font-size: 0.9rem; line-height: 1.7; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+  .tag {
+    background: var(--light-olive);
+    color: var(--olive);
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .tag.need { background: #FFF3E0; color: #E65100; }
+  .tag.frust { background: #FCE4EC; color: #C62828; }
+ 
+  /* JOURNEY MAP */
+  .journey-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+    font-size: 0.85rem;
+  }
+  .journey-table th {
+    background: var(--olive);
+    color: white;
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+  .journey-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: top;
+    line-height: 1.6;
+    color: #555;
+  }
+  .journey-table tr:last-child td { border-bottom: none; }
+  .journey-table tr:nth-child(even) td { background: #fafafa; }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: var(--lemon);
+    color: var(--dark);
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+  .step-cell { display: flex; align-items: flex-start; gap: 10px; }
+  .emotion { font-size: 1.2rem; }
+  .opportunity-list { list-style: none; padding: 0; }
+  .opportunity-list li {
+    padding: 14px 18px;
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border-left: 3px solid var(--salmon);
+    color: #555;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.04);
+  }
+  .opportunity-list li strong { color: var(--olive); }
+ 
+  /* WIREFRAME SECTION */
+  .wireframe-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .wireframe-box {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+    overflow: hidden;
+  }
+  .wf-header {
+    background: var(--dark);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .wf-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .wf-title { color: #aaa; font-size: 0.8rem; margin-left: 8px; }
+  .wf-body { padding: 24px; }
+  .wf-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #999; margin-bottom: 6px; font-weight: 500; }
+  .wf-input {
+    width: 100%;
+    border: 2px dashed #ddd;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    background: #f9f9f9;
+    color: #bbb;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+  }
+  .wf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .wf-btn {
+    width: 100%;
+    padding: 12px;
+    background: #ddd;
+    border: none;
+    border-radius: 6px;
+    color: #999;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    margin-top: 8px;
+    cursor: default;
+  }
+  .wf-page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 6px;
+  }
+  .wf-sub { font-size: 0.82rem; color: #999; margin-bottom: 20px; }
+ 
+  /* PROTOTYPE SECTION */
+  .proto-container {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+  }
+  .proto-topbar {
+    background: var(--olive);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .proto-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--lemon);
+    font-size: 1.4rem;
+  }
+  .proto-logo span { font-style: italic; color: white; }
+  .proto-steps {
+    display: flex;
+    gap: 0;
+    background: var(--light-olive);
+    border-bottom: 1px solid #e0e0e0;
+  }
+  .proto-step {
+    flex: 1;
+    padding: 14px;
+    text-align: center;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #999;
+    border-right: 1px solid #e0e0e0;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .proto-step:last-child { border-right: none; }
+  .proto-step.active {
+    background: white;
+    color: var(--olive);
+    font-weight: 600;
+  }
+  .proto-step.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    height: 3px;
+    background: var(--lemon);
+  }
+  .proto-step.done { color: #4CAF50; }
+  .proto-step.done::before { content: '✓ '; }
+  .proto-body { padding: 40px; }
+  .proto-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--olive);
+    margin-bottom: 6px;
+  }
+  .proto-desc { color: #888; font-size: 0.9rem; margin-bottom: 32px; }
+  .form-group { margin-bottom: 22px; }
+  .form-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #444;
+    margin-bottom: 8px;
+  }
+  .form-label span { color: var(--salmon); }
+  .form-control {
+    width: 100%;
+    border: 2px solid #E8E8E8;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--dark);
+    transition: border-color 0.2s;
+    outline: none;
+    background: #fefefe;
+  }
+  .form-control:focus { border-color: var(--olive); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .radio-group { display: flex; gap: 12px; flex-wrap: wrap; }
+  .radio-btn {
+    flex: 1;
+    min-width: 80px;
+    padding: 12px 8px;
+    border: 2px solid #E8E8E8;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #666;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .radio-btn:hover { border-color: var(--olive); color: var(--olive); }
+  .radio-btn.selected {
+    border-color: var(--olive);
+    background: var(--olive);
+    color: white;
+    font-weight: 500;
+  }
+  .occasion-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px 16px;
+    border: 2px solid #E8E8E8;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: #666;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .occasion-btn.selected {
+    border-color: var(--salmon);
+    background: var(--salmon);
+    color: white;
+  }
+  .proto-actions { display: flex; justify-content: space-between; margin-top: 32px; }
+  .btn-back {
+    background: none;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 12px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: #888;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-back:hover { border-color: var(--olive); color: var(--olive); }
+  .btn-next {
+    background: var(--lemon);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--dark);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-next:hover { background: #e0ba00; transform: translateY(-1px); }
+  .success-screen {
+    text-align: center;
+    padding: 30px 20px;
+    display: none;
+  }
+  .success-icon {
+    width: 80px; height: 80px;
+    background: #E8F5E9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.4rem;
+    margin: 0 auto 20px;
+  }
+  .success-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--olive);
+    margin-bottom: 10px;
+  }
+  .success-detail { color: #777; line-height: 1.8; font-size: 0.95rem; margin-bottom: 24px; }
+  .booking-ref {
+    display: inline-block;
+    background: var(--light-olive);
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--olive);
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+  .summary-box {
+    background: #FAFAFA;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 0 auto;
+    max-width: 400px;
+    text-align: left;
+  }
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9rem;
+  }
+  .summary-row:last-child { border: none; }
+  .summary-key { color: #888; }
+  .summary-val { font-weight: 500; color: var(--dark); }
+ 
+  /* ACTIONS panel */
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .action-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-top: 3px solid var(--lemon);
+  }
+  .action-card h4 { font-size: 0.9rem; color: var(--olive); margin-bottom: 8px; }
+  .action-card p { font-size: 0.82rem; color: #777; line-height: 1.6; }
+ 
+  /* Responsive */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding: 36px 24px; }
+    .persona-card { grid-template-columns: 1fr; }
+    .wireframe-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .proto-body { padding: 24px; }
+    .action-grid { grid-template-columns: 1fr; }
+    .persona-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 16px; }
+    .nav-tabs { gap: 2px; }
+    .nav-tab { padding: 6px 8px; font-size: 0.72rem; }
+  }
+</style>
+</head>
+<body>
+ 
+<nav>
+  <div class="nav-logo">🍋 Little Lemon</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('define')">Define</button>
+    <button class="nav-tab" onclick="showSection('persona')">Persona</button>
+    <button class="nav-tab" onclick="showSection('journey')">Journey Map</button>
+    <button class="nav-tab" onclick="showSection('wireframe')">Wireframe</button>
+    <button class="nav-tab" onclick="showSection('prototype')">Prototype</button>
+  </div>
+</nav>
+ 
+<!-- ═══════════════ DEFINE ═══════════════ -->
+<div id="define" class="section active">
+  <div class="hero">
+    <div>
+      <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:2px;color:var(--lemon);margin-bottom:10px;">Mediterranean Bistro · Chicago</div>
+      <div class="hero-tag">Little<br>Lemon</div>
+      <div class="hero-sub" style="color:#bbb;">Reserve a Table Online</div>
+      <p class="hero-desc">A seamless, delightful dining reservation experience — designed for busy modern guests who want to book in under 60 seconds.</p>
+      <button class="btn-primary" onclick="showSection('prototype')">Try the Prototype →</button>
+    </div>
+    <div class="hero-img">🍋</div>
+  </div>
+  <div class="page-content">
+    <div class="section-badge">Problem Definition</div>
+    <h2 class="section-title">What Problem Are We Solving?</h2>
+    <div class="divider"></div>
+ 
+    <div class="problem-card">
+      <h3>🎯 Core Problem</h3>
+      <p>Little Lemon restaurant currently relies on phone calls for table reservations. This creates friction for guests who prefer digital booking, leads to missed calls during peak hours, and results in lost business. Guests have no way to confirm, modify, or cancel bookings without calling — creating anxiety and uncertainty around their dining plans.</p>
+    </div>
+ 
+    <div class="problem-card">
+      <h3>📋 Design Challenge</h3>
+      <p>Design a <strong>reserve-a-table</strong> feature for the Little Lemon website that allows guests to seamlessly select a date, time, and party size; provide their contact details; and receive a booking confirmation — all in a frictionless, on-brand digital experience that reflects the restaurant's warm Mediterranean character.</p>
+    </div>
+ 
+    <div class="problem-card">
+      <h3>✅ Success Criteria</h3>
+      <p>Users should be able to complete a table reservation in fewer than 3 steps, with clear feedback at each stage. The experience should be accessible on mobile and desktop, adhere to Little Lemon's brand style guide (colors: #495E57, #F4CE14, #EE9972; fonts: Markazi Text & Karla), and include form validation with helpful error messages.</p>
+    </div>
+ 
+    <div class="action-grid">
+      <div class="action-card">
+        <h4>📱 Next Step 1</h4>
+        <p>Conduct usability testing with 5 real users to validate wireframe flow before high-fidelity build.</p>
+      </div>
+      <div class="action-card">
+        <h4>♿ Next Step 2</h4>
+        <p>Audit accessibility: ensure WCAG 2.1 AA compliance including keyboard navigation and color contrast.</p>
+      </div>
+      <div class="action-card">
+        <h4>🔗 Next Step 3</h4>
+        <p>Integrate with restaurant POS/reservation backend API to enable real-time availability and confirmations.</p>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ═══════════════ PERSONA ═══════════════ -->
+<div id="persona" class="section">
+  <div class="page-content">
+    <div class="section-badge">Research · User Persona</div>
+    <h2 class="section-title">Meet Our Primary User</h2>
+    <div class="divider"></div>
+ 
+    <div class="persona-card">
+      <div class="persona-left">
+        <div class="persona-avatar">👩‍💼</div>
+        <div class="persona-name">Sarah Mitchell</div>
+        <div class="persona-meta">
+          Age: 34<br>
+          Gender: Female<br>
+          Occupation: Marketing Manager<br>
+          Location: Chicago, IL<br>
+          Tech Comfort: High
+        </div>
+        <div class="persona-quote">"I want to plan a special dinner without the hassle — just let me book online, get a confirmation, and show up."</div>
+      </div>
+      <div class="persona-right">
+        <div class="persona-grid">
+          <div class="persona-block">
+            <h4>📖 Bio</h4>
+            <p>Sarah is a busy marketing manager who frequently organizes team dinners and client lunches. She discovers restaurants through Instagram and Google, relies on online booking systems, and expects a frictionless digital experience. She values her time and dislikes calling to make reservations.</p>
+          </div>
+          <div class="persona-block">
+            <h4>💡 Core Needs</h4>
+            <div class="tag-list">
+              <span class="tag need">Quick booking (under 2 min)</span>
+              <span class="tag need">Email/SMS confirmation</span>
+              <span class="tag need">Real-time availability</span>
+              <span class="tag need">Easy cancellation</span>
+              <span class="tag need">Mobile-friendly UI</span>
+              <span class="tag need">Special occasion support</span>
+            </div>
+          </div>
+          <div class="persona-block">
+            <h4>😤 Frustrations</h4>
+            <div class="tag-list">
+              <span class="tag frust">Restaurants only take phone calls</span>
+              <span class="tag frust">No real-time availability shown</span>
+              <span class="tag frust">No booking confirmation sent</span>
+              <span class="tag frust">Clunky mobile forms</span>
+              <span class="tag frust">Can't modify bookings online</span>
+            </div>
+          </div>
+          <div class="persona-block">
+            <h4>🌟 Goals</h4>
+            <p>Plan a birthday dinner for 6 at Little Lemon, get a confirmation she can forward to guests, and choose a window table in advance. She wants the whole process done from her phone during a lunch break.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ═══════════════ JOURNEY MAP ═══════════════ -->
+<div id="journey" class="section">
+  <div class="page-content">
+    <div class="section-badge">Research · User Journey Map</div>
+    <h2 class="section-title">Sarah's Booking Journey</h2>
+    <div class="divider"></div>
+ 
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;background:white;padding:16px 24px;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
+      <div style="font-size:2rem;">👩‍💼</div>
+      <div>
+        <strong>Sarah Mitchell</strong> · Marketing Manager, 34<br>
+        <span style="font-size:0.85rem;color:#888;">Goal: Book a table for 6 for a birthday dinner at Little Lemon</span>
+      </div>
+      <div style="margin-left:auto;font-size:0.8rem;color:#888;">User Expectations: Fast · Clear · Confirming</div>
+    </div>
+ 
+    <table class="journey-table">
+      <thead>
+        <tr>
+          <th style="width:5%">#</th>
+          <th style="width:16%">Step</th>
+          <th style="width:18%">Doing</th>
+          <th style="width:18%">Thinking</th>
+          <th style="width:16%">Saying</th>
+          <th style="width:10%">Feeling</th>
+          <th style="width:17%">Opportunities</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="step-num">1</span></td>
+          <td><strong>Discovery</strong><br><span style="color:#bbb;font-size:0.78rem;">Finds Little Lemon online</span></td>
+          <td>Searching Google for "best Mediterranean Chicago", browsing Instagram</td>
+          <td>"This place looks amazing. Let me check if I can book online."</td>
+          <td>"Ooh, great reviews! Let me check their website."</td>
+          <td><span class="emotion">😊</span> Excited</td>
+          <td>SEO-optimized landing page with clear CTA "Reserve a Table"</td>
+        </tr>
+        <tr>
+          <td><span class="step-num">2</span></td>
+          <td><strong>Website Visit</strong><br><span style="color:#bbb;font-size:0.78rem;">Arrives on homepage</span></td>
+          <td>Scrolling homepage, looking for a "Book Now" button</td>
+          <td>"Where's the reservation option? I don't want to call them."</td>
+          <td>"I hope they have online booking..."</td>
+          <td><span class="emotion">😐</span> Neutral/Hopeful</td>
+          <td>Prominent sticky "Reserve a Table" button in nav; visible without scrolling</td>
+        </tr>
+        <tr>
+          <td><span class="step-num">3</span></td>
+          <td><strong>Select Date & Time</strong><br><span style="color:#bbb;font-size:0.78rem;">Step 1 of form</span></td>
+          <td>Choosing date from calendar, selecting time slot, entering party size 6</td>
+          <td>"Is Saturday the 15th available? I need at least 6 seats."</td>
+          <td>"I hope they have a spot for 6!"</td>
+          <td><span class="emotion">🤞</span> Hopeful</td>
+          <td>Show real-time availability; highlight fully-booked slots; suggest nearby times</td>
+        </tr>
+        <tr>
+          <td><span class="step-num">4</span></td>
+          <td><strong>Enter Details</strong><br><span style="color:#bbb;font-size:0.78rem;">Step 2 of form</span></td>
+          <td>Filling in name, email, phone; selecting "Birthday" occasion</td>
+          <td>"Will they remember it's a birthday? Should I add a note?"</td>
+          <td>"There's a special occasion field — great!"</td>
+          <td><span class="emotion">😌</span> Relieved</td>
+          <td>Add optional "Special Request" text field; occasion tags boost personalization</td>
+        </tr>
+        <tr>
+          <td><span class="step-num">5</span></td>
+          <td><strong>Confirmation</strong><br><span style="color:#bbb;font-size:0.78rem;">Booking submitted</span></td>
+          <td>Reviews booking summary, clicks "Confirm Reservation"</td>
+          <td>"Did it go through? I need a confirmation I can share."</td>
+          <td>"Please send me an email confirmation!"</td>
+          <td><span class="emotion">😰</span> Anxious</td>
+          <td>Instant on-screen confirmation + email with booking ref within 10 seconds</td>
+        </tr>
+        <tr>
+          <td><span class="step-num">6</span></td>
+          <td><strong>Post-Booking</strong><br><span style="color:#bbb;font-size:0.78rem;">After confirmation</span></td>
+          <td>Sharing confirmation with friends; adding to calendar</td>
+          <td>"Perfect! I'll forward this to everyone."</td>
+          <td>"This was so much easier than calling!"</td>
+          <td><span class="emotion">😄</span> Delighted</td>
+          <td>Add "Add to Calendar" + "Share Booking" buttons on confirmation screen</td>
+        </tr>
+      </tbody>
+    </table>
+ 
+    <div style="margin-top:36px;">
+      <h3 style="font-family:'Playfair Display',serif;color:var(--olive);margin-bottom:16px;">🚀 Opportunities for Improvement</h3>
+      <ul class="opportunity-list">
+        <li><strong>Real-time availability:</strong> Show which time slots are available/full directly on the date picker to reduce uncertainty and dropped bookings.</li>
+        <li><strong>Instant confirmation:</strong> Send an automatic email/SMS confirmation within seconds of booking to eliminate post-submission anxiety.</li>
+        <li><strong>Occasion personalization:</strong> Allow users to tag their visit as Birthday, Anniversary, Business Dinner, etc. — enabling staff to prepare and guests to feel valued.</li>
+        <li><strong>Mobile-first design:</strong> Optimize the entire reservation flow for thumb-friendly, single-hand mobile use since most users discover via phone.</li>
+        <li><strong>Modify & cancel online:</strong> Provide a self-service link in the confirmation email to modify or cancel — reducing phone call volume and improving satisfaction.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+ 
+<!-- ═══════════════ WIREFRAME ═══════════════ -->
+<div id="wireframe" class="section">
+  <div class="page-content">
+    <div class="section-badge">Design · Lo-Fi Wireframes</div>
+    <h2 class="section-title">Reservation Flow Wireframes</h2>
+    <div class="divider"></div>
+ 
+    <div class="wireframe-grid">
+      <div class="wireframe-box">
+        <div class="wf-header">
+          <div class="wf-dot" style="background:#ff5f57"></div>
+          <div class="wf-dot" style="background:#febc2e"></div>
+          <div class="wf-dot" style="background:#28c840"></div>
+          <span class="wf-title">Screen 1 — Select Date, Time & Party Size</span>
+        </div>
+        <div class="wf-body">
+          <div class="wf-page-title">Reserve a Table</div>
+          <div class="wf-sub">Little Lemon · Chicago</div>
+ 
+          <div class="wf-label">Select Date <span style="color:red">*</span></div>
+          <div class="wf-input">📅 MM / DD / YYYY</div>
+ 
+          <div class="wf-label">Select Time <span style="color:red">*</span></div>
+          <div class="wf-input">🕐 Choose a time slot</div>
+ 
+          <div class="wf-label">Number of Diners <span style="color:red">*</span></div>
+          <div class="wf-row">
+            <div class="wf-input" style="text-align:center">− 1 +</div>
+            <div class="wf-input">👥 Party size</div>
+          </div>
+ 
+          <div class="wf-label">Occasion (Optional)</div>
+          <div class="wf-input">🎉 Birthday / Anniversary / Other</div>
+ 
+          <div class="wf-btn">Next: Enter Your Details →</div>
+        </div>
+      </div>
+ 
+      <div class="wireframe-box">
+        <div class="wf-header">
+          <div class="wf-dot" style="background:#ff5f57"></div>
+          <div class="wf-dot" style="background:#febc2e"></div>
+          <div class="wf-dot" style="background:#28c840"></div>
+          <span class="wf-title">Screen 2 — Customer Details</span>
+        </div>
+        <div class="wf-body">
+          <div class="wf-page-title">Your Details</div>
+          <div class="wf-sub">Step 2 of 2 · Almost there!</div>
+ 
+          <div class="wf-row">
+            <div>
+              <div class="wf-label">First Name <span style="color:red">*</span></div>
+              <div class="wf-input">John</div>
+            </div>
+            <div>
+              <div class="wf-label">Last Name <span style="color:red">*</span></div>
+              <div class="wf-input">Smith</div>
+            </div>
+          </div>
+ 
+          <div class="wf-label">Email Address <span style="color:red">*</span></div>
+          <div class="wf-input">✉ john@example.com</div>
+ 
+          <div class="wf-label">Phone Number <span style="color:red">*</span></div>
+          <div class="wf-input">📞 +1 (555) 000-0000</div>
+ 
+          <div class="wf-label">Special Requests</div>
+          <div class="wf-input" style="height:60px">Window table, dietary needs...</div>
+ 
+          <div class="wf-btn" style="background:#c5c5c5;color:#666">Confirm Reservation ✓</div>
+        </div>
+      </div>
+ 
+      <div class="wireframe-box">
+        <div class="wf-header">
+          <div class="wf-dot" style="background:#ff5f57"></div>
+          <div class="wf-dot" style="background:#febc2e"></div>
+          <div class="wf-dot" style="background:#28c840"></div>
+          <span class="wf-title">Screen 3 — Confirmation</span>
+        </div>
+        <div class="wf-body">
+          <div style="text-align:center;padding:16px 0;">
+            <div style="font-size:2.5rem;margin-bottom:12px;">✅</div>
+            <div class="wf-page-title">Booking Confirmed!</div>
+            <div class="wf-sub">Ref: LL-2024-0892</div>
+            <div class="wf-input" style="margin:12px 0;">📅 Sat, Dec 14 · 7:30 PM · 6 Guests</div>
+            <div class="wf-input">📧 Confirmation sent to john@example.com</div>
+            <div class="wf-row" style="margin-top:12px;">
+              <div class="wf-btn">📆 Add to Calendar</div>
+              <div class="wf-btn">📤 Share Booking</div>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="wireframe-box">
+        <div class="wf-header">
+          <div class="wf-dot" style="background:#ff5f57"></div>
+          <div class="wf-dot" style="background:#febc2e"></div>
+          <div class="wf-dot" style="background:#28c840"></div>
+          <span class="wf-title">Navigation Flow</span>
+        </div>
+        <div class="wf-body">
+          <div class="wf-page-title">Page Flow</div>
+          <div class="wf-sub">User journey through reservation screens</div>
+          <div style="display:flex;flex-direction:column;gap:10px;padding:8px 0;">
+            <div class="wf-input" style="display:flex;align-items:center;gap:10px;"><span>1️⃣</span> Homepage → "Reserve a Table" CTA</div>
+            <div style="text-align:center;color:#ccc;font-size:1.2rem;">↓</div>
+            <div class="wf-input" style="display:flex;align-items:center;gap:10px;"><span>2️⃣</span> Step 1: Date, Time, Party Size</div>
+            <div style="text-align:center;color:#ccc;font-size:1.2rem;">↓</div>
+            <div class="wf-input" style="display:flex;align-items:center;gap:10px;"><span>3️⃣</span> Step 2: Name, Email, Phone</div>
+            <div style="text-align:center;color:#ccc;font-size:1.2rem;">↓</div>
+            <div class="wf-input" style="display:flex;align-items:center;gap:10px;background:#e8f5e9;border-color:#4CAF50;color:#2E7D32;"><span>✅</span> Confirmation Screen</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ═══════════════ PROTOTYPE ═══════════════ -->
+<div id="prototype" class="section">
+  <div class="page-content">
+    <div class="section-badge">Design · High-Fidelity Prototype</div>
+    <h2 class="section-title">Interactive Reservation Prototype</h2>
+    <div class="divider"></div>
+    <p style="color:#777;margin-bottom:28px;font-size:0.95rem;">Click through the full booking flow below — this is the interactive, on-brand prototype adhering to Little Lemon's style guide.</p>
+ 
+    <div class="proto-container">
+      <div class="proto-topbar">
+        <div class="proto-logo">Little <span>Lemon</span></div>
+        <div style="color:#ccc;font-size:0.85rem;">🍋 Mediterranean Cuisine · Chicago</div>
+      </div>
+      <div class="proto-steps" id="protoSteps">
+        <div class="proto-step active" id="step-tab-1">1. Date & Time</div>
+        <div class="proto-step" id="step-tab-2">2. Your Details</div>
+        <div class="proto-step" id="step-tab-3">3. Confirmation</div>
+      </div>
+      <div class="proto-body">
+ 
+        <!-- STEP 1 -->
+        <div id="proto-step-1">
+          <div class="proto-title">Reserve a Table</div>
+          <div class="proto-desc">Select your preferred date, time, and party size to check availability.</div>
+ 
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Date <span>*</span></label>
+              <input type="date" class="form-control" id="bookDate" min="2024-01-01">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Time Slot <span>*</span></label>
+              <select class="form-control" id="bookTime">
+                <option value="">Select a time</option>
+                <option>12:00 PM</option><option>12:30 PM</option><option>1:00 PM</option>
+                <option>6:00 PM</option><option>6:30 PM</option><option>7:00 PM</option>
+                <option>7:30 PM</option><option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option>
+              </select>
+            </div>
+          </div>
+ 
+          <div class="form-group">
+            <label class="form-label">Number of Diners <span>*</span></label>
+            <div class="radio-group" id="dinerGroup">
+              <div class="radio-btn" onclick="selectDiners(this)">1</div>
+              <div class="radio-btn" onclick="selectDiners(this)">2</div>
+              <div class="radio-btn" onclick="selectDiners(this)">3</div>
+              <div class="radio-btn" onclick="selectDiners(this)">4</div>
+              <div class="radio-btn" onclick="selectDiners(this)">5</div>
+              <div class="radio-btn" onclick="selectDiners(this)">6</div>
+              <div class="radio-btn" onclick="selectDiners(this)">7</div>
+              <div class="radio-btn" onclick="selectDiners(this)">8+</div>
+            </div>
+          </div>
+ 
+          <div class="form-group">
+            <label class="form-label">Occasion <span style="color:#aaa;font-weight:400;">(optional)</span></label>
+            <div class="radio-group" id="occasionGroup" style="flex-wrap:wrap;">
+              <div class="occasion-btn" onclick="selectOccasion(this)">🎂 Birthday</div>
+              <div class="occasion-btn" onclick="selectOccasion(this)">💍 Anniversary</div>
+              <div class="occasion-btn" onclick="selectOccasion(this)">💼 Business</div>
+              <div class="occasion-btn" onclick="selectOccasion(this)">🌟 Special</div>
+              <div class="occasion-btn" onclick="selectOccasion(this)">🍽 Casual</div>
+            </div>
+          </div>
+ 
+          <div class="proto-actions">
+            <span></span>
+            <button class="btn-next" onclick="goStep(2)">Next: Your Details →</button>
+          </div>
+        </div>
+ 
+        <!-- STEP 2 -->
+        <div id="proto-step-2" style="display:none">
+          <div class="proto-title">Your Details</div>
+          <div class="proto-desc">Almost there! Fill in your contact information to secure the booking.</div>
+ 
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First Name <span>*</span></label>
+              <input type="text" class="form-control" id="firstName" placeholder="Sarah">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name <span>*</span></label>
+              <input type="text" class="form-control" id="lastName" placeholder="Mitchell">
+            </div>
+          </div>
+ 
+          <div class="form-group">
+            <label class="form-label">Email Address <span>*</span></label>
+            <input type="email" class="form-control" id="email" placeholder="sarah@example.com">
+          </div>
+ 
+          <div class="form-group">
+            <label class="form-label">Phone Number <span>*</span></label>
+            <input type="tel" class="form-control" id="phone" placeholder="+1 (312) 555-0100">
+          </div>
+ 
+          <div class="form-group">
+            <label class="form-label">Special Requests <span style="color:#aaa;font-weight:400;">(optional)</span></label>
+            <input type="text" class="form-control" placeholder="Window table, dietary restrictions, birthday cake...">
+          </div>
+ 
+          <div class="proto-actions">
+            <button class="btn-back" onclick="goStep(1)">← Back</button>
+            <button class="btn-next" onclick="goStep(3)">Confirm Reservation ✓</button>
+          </div>
+        </div>
+ 
+        <!-- STEP 3 — Confirmation -->
+        <div id="proto-step-3" style="display:none">
+          <div class="success-screen" id="successScreen" style="display:block">
+            <div class="success-icon">🎉</div>
+            <div class="success-title">Reservation Confirmed!</div>
+            <p class="success-detail">Thank you! Your table at Little Lemon has been reserved.<br>A confirmation has been sent to your email.</p>
+            <div class="booking-ref" id="bookingRef">LL-2024-0000</div>
+            <div class="summary-box" id="summaryBox">
+              <div class="summary-row"><span class="summary-key">📅 Date</span><span class="summary-val" id="s-date">—</span></div>
+              <div class="summary-row"><span class="summary-key">🕐 Time</span><span class="summary-val" id="s-time">—</span></div>
+              <div class="summary-row"><span class="summary-key">👥 Guests</span><span class="summary-val" id="s-guests">—</span></div>
+              <div class="summary-row"><span class="summary-key">👤 Name</span><span class="summary-val" id="s-name">—</span></div>
+              <div class="summary-row"><span class="summary-key">✉ Email</span><span class="summary-val" id="s-email">—</span></div>
+            </div>
+            <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;">
+              <button class="btn-back" style="border-color:var(--olive);color:var(--olive)">📆 Add to Calendar</button>
+              <button class="btn-next" onclick="resetForm()">Make Another Booking</button>
+            </div>
+          </div>
+        </div>
+ 
+      </div><!-- /proto-body -->
+    </div><!-- /proto-container -->
+  </div>
+</div>
+ 
+<script>
+  let selectedDiners = '';
+  let selectedOccasion = '';
+ 
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const tabs = ['define','persona','journey','wireframe','prototype'];
+    document.querySelectorAll('.nav-tab')[tabs.indexOf(id)].classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+ 
+  function selectDiners(el) {
+    document.querySelectorAll('#dinerGroup .radio-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedDiners = el.textContent;
+  }
+ 
+  function selectOccasion(el) {
+    document.querySelectorAll('#occasionGroup .occasion-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedOccasion = el.textContent;
+  }
+ 
+  function goStep(n) {
+    if (n === 2) {
+      const date = document.getElementById('bookDate').value;
+      const time = document.getElementById('bookTime').value;
+      if (!date || !time || !selectedDiners) {
+        alert('Please select a date, time, and number of diners to continue.');
+        return;
+      }
+    }
+    if (n === 3) {
+      const fn = document.getElementById('firstName').value.trim();
+      const ln = document.getElementById('lastName').value.trim();
+      const em = document.getElementById('email').value.trim();
+      const ph = document.getElementById('phone').value.trim();
+      if (!fn || !ln || !em || !ph) {
+        alert('Please fill in all required fields (First Name, Last Name, Email, Phone).');
+        return;
+      }
+      // populate summary
+      const d = new Date(document.getElementById('bookDate').value + 'T00:00:00');
+      const opts = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
+      document.getElementById('s-date').textContent = d.toLocaleDateString('en-US', opts);
+      document.getElementById('s-time').textContent = document.getElementById('bookTime').value;
+      document.getElementById('s-guests').textContent = selectedDiners + ' guest(s)' + (selectedOccasion ? ' · ' + selectedOccasion : '');
+      document.getElementById('s-name').textContent = fn + ' ' + ln;
+      document.getElementById('s-email').textContent = em;
+      document.getElementById('bookingRef').textContent = 'LL-' + Date.now().toString().slice(-6);
+    }
+    for (let i = 1; i <= 3; i++) {
+      document.getElementById('proto-step-' + i).style.display = 'none';
+      const tab = document.getElementById('step-tab-' + i);
+      tab.classList.remove('active', 'done');
+      if (i < n) tab.classList.add('done');
+    }
+    document.getElementById('proto-step-' + n).style.display = 'block';
+    document.getElementById('step-tab-' + n).classList.add('active');
+  }
+ 
+  function resetForm() {
+    selectedDiners = '';
+    selectedOccasion = '';
+    document.getElementById('bookDate').value = '';
+    document.getElementById('bookTime').value = '';
+    document.getElementById('firstName').value = '';
+    document.getElementById('lastName').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('phone').value = '';
+    document.querySelectorAll('.radio-btn, .occasion-btn').forEach(b => b.classList.remove('selected'));
+    goStep(1);
+    document.getElementById('step-tab-3').classList.remove('done');
+  }
+</script>
+</body>
+</html>
